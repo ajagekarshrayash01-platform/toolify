@@ -28,6 +28,7 @@ class UserError(Exception):
 
 
 MAX_IMAGES = 15
+Image.MAX_IMAGE_PIXELS = 40_000_000  # refuse "decompression bomb" images
 IMAGE_EXT = {"jpg", "jpeg", "png", "webp", "bmp", "gif"}
 
 
