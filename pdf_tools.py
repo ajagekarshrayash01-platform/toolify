@@ -114,6 +114,8 @@ def register(app, ctx):
         name = stem(f, "Document")
         items = []
         for i, page in enumerate(doc):
+            if page.rect.width * page.rect.height * zoom * zoom > 25_000_000:
+                raise UserError("A page in this PDF is too large to convert. Try a smaller PDF.")
             pix = page.get_pixmap(matrix=fitz.Matrix(zoom, zoom), alpha=False)
             items.append((f"{name}_page_{i + 1}.jpg", pix.tobytes("jpeg", jpg_quality=85)))
         if len(items) == 1:
