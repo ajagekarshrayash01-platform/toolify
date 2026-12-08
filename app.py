@@ -7,14 +7,17 @@ from io import BytesIO
 from PIL import Image, ImageOps
 import os
 import re
-from datetime import datetime 
+import secrets
+from datetime import datetime
 
 import extra_tools
+import security
 
 app = Flask(__name__)
-app.wsgi_app = ProxyFix(app.wsgi_app, x_proto=1, x_host=1)  # correct https links behind Render
-app.secret_key = os.environ.get("SECRET_KEY", "toolify-secret-key-change-in-production")
+app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)  # correct https links behind Render
+app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)  # set SECRET_KEY on Render for a fixed key
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024  # 25 MB upload limit
+security.register(app)
 
 
 # -----------------------------
@@ -157,6 +160,10 @@ def resume():
             "projects": request.form.get("projects", "").strip(),
         }
 
+        if any(len(v) > 20000 for v in data.values()):
+            flash("One of the fields is too long.", "danger")
+            return redirect(url_for("resume"))
+
         if not data["name"]:
             flash("Name is required.", "danger")
             return redirect(url_for("resume"))
@@ -244,6 +251,9 @@ def pdf_generator():
         if not content:
             flash("Content is required.", "danger")
             return redirect(url_for("pdf_generator"))
+        if len(content) > 200000:
+            flash("Text is too long. Please keep it under 200,000 characters.", "danger")
+            return redirect(url_for("pdf_generator"))
 
         pdf = ToolifyPDF(f"Generated with Toolify - {datetime.now().strftime('%d %b %Y')}")
         pdf.add_page()
@@ -305,6 +315,10 @@ def excel_generator():
                     while len(cells) < len(headers):
                         cells.append("")
                     rows.append(cells[: len(headers)])
+
+        if len(rows) > 5000 or len(headers) > 50:
+            flash("Too much data. Use up to 50 columns and 5,000 rows.", "danger")
+            return redirect(url_for("excel_generator"))
 
         wb = Workbook()
         ws = wb.active
