@@ -12,12 +12,14 @@ from datetime import datetime
 
 import extra_tools
 import security
+import site_pages
 
 app = Flask(__name__)
 app.wsgi_app = ProxyFix(app.wsgi_app, x_for=1, x_proto=1, x_host=1)  # correct https links behind Render
 app.secret_key = os.environ.get("SECRET_KEY") or secrets.token_hex(32)  # set SECRET_KEY on Render for a fixed key
 app.config["MAX_CONTENT_LENGTH"] = 25 * 1024 * 1024  # 25 MB upload limit
 security.register(app)
+site_pages.register(app)
 
 
 # -----------------------------
@@ -453,7 +455,7 @@ def robots():
 
 @app.route("/sitemap.xml")
 def sitemap():
-    endpoints = ["index"] + [t["endpoint"] for t in ALL_TOOLS] + ["about"]
+    endpoints = ["index"] + [t["endpoint"] for t in ALL_TOOLS] + ["about", "support", "privacy", "contact"]
     urls = "".join(f"<url><loc>{url_for(e, _external=True)}</loc></url>" for e in endpoints)
     xml = ('<?xml version="1.0" encoding="UTF-8"?>'
            '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">' + urls + "</urlset>")
