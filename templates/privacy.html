@@ -1,0 +1,60 @@
+{% extends "base.html" %}
+{% block title %}Privacy Policy{% endblock %}
+
+{% block content %}
+<div class="container py-4">
+    <div class="row justify-content-center">
+        <div class="col-lg-8">
+            <div class="form-section">
+                <h1 class="section-title h2">Privacy Policy</h1>
+                <p class="text-muted small">Last updated: {{ SITE.updated }}</p>
+
+                <p>
+                    {{ SITE.name }} provides free online tools for PDFs, images and documents.
+                    This page explains what happens to your information when you use the site.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">Your files and the text you enter</h2>
+                <p class="text-muted">
+                    When you use a tool, your files and the text you type are sent to our server only to create
+                    the result you asked for. They are processed in memory and sent back to you.
+                    We do not save them, read them, or share them.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">Accounts</h2>
+                <p class="text-muted">There is no sign-up or login. We do not collect your name, email or phone number to use the tools.</p>
+
+                <h2 class="h5 fw-bold mt-4">Information collected automatically</h2>
+                <p class="text-muted">
+                    Our hosting provider (Render) and the website may keep standard technical logs, such as IP address,
+                    browser type, pages visited and time of visit. These are used to keep the site running, fix errors and
+                    prevent abuse. We also use a small temporary cookie so the site can show you messages
+                    (for example, an error after a failed upload). It is not used for tracking.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">Third-party services</h2>
+                <ul class="text-muted">
+                    <li>Page styling and icons are loaded from the jsDelivr CDN, which can see your IP address when your browser loads them.</li>
+                    <li>An uptime monitor checks that the site is online. It does not see your data.</li>
+                    <li>If we add analytics or advertising in the future (for example Google Analytics or Google AdSense), they may use cookies. We will update this page before that happens.</li>
+                </ul>
+
+                <h2 class="h5 fw-bold mt-4">Support payments</h2>
+                <p class="text-muted">
+                    Supporting {{ SITE.name }} is optional and done through your own UPI app. Payments are handled by your
+                    UPI app and bank. This site does not receive or store your payment details.
+                </p>
+
+                <h2 class="h5 fw-bold mt-4">Children</h2>
+                <p class="text-muted">The site is not directed at children under 13, and we do not knowingly collect their information.</p>
+
+                <h2 class="h5 fw-bold mt-4">Changes to this policy</h2>
+                <p class="text-muted">We may update this policy from time to time. The date at the top shows the latest update.</p>
+
+                <h2 class="h5 fw-bold mt-4">Contact</h2>
+                <p class="text-muted mb-0">Questions about privacy? Visit our <a href="{{ url_for('contact') }}">Contact page</a>.</p>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
