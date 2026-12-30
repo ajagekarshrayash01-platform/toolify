@@ -165,6 +165,11 @@
                             <i class="bi bi-info-circle me-1"></i> About
                         </a>
                     </li>
+                    <li class="nav-item ms-lg-2">
+                        <a class="btn btn-warning btn-sm fw-semibold mt-1" href="{{ url_for('support') }}">
+                            <i class="bi bi-heart-fill me-1"></i> Support
+                        </a>
+                    </li>
                 </ul>
             </div>
         </div>
@@ -196,9 +201,11 @@
             <p class="mb-0 small">
                 {% for t in ALL_TOOLS %}<a href="{{ url_for(t.endpoint) }}">{{ t.title }}</a>{% if not loop.last %} • {% endif %}{% endfor %}
                 <span class="mx-2">|</span>
-                <a href="{{ url_for('about') }}">About</a>
+                <a href="{{ url_for('about') }}">About</a> •
+                <a href="{{ url_for('support') }}">Support</a> •
+                <a href="{{ url_for('privacy') }}">Privacy</a> •
+                <a href="{{ url_for('contact') }}">Contact</a>
             </p>
-            <!-- Support / Privacy / Contact links will be added here -->
             <!-- Ad placeholder for future monetization -->
             <div class="mt-3 small text-muted">
                 <!-- Google AdSense or other ads can go here later -->
@@ -210,4 +217,3 @@
     {% block extra_js %}{% endblock %}
 </body>
 </html>
-
